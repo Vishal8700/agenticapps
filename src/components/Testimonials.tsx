@@ -69,7 +69,7 @@ export default function Testimonials() {
 
         {/* Dots */}
         <div style={{ display: "flex", justifyContent: "center", gap: "0.6rem" }}>
-          {TESTIMONIALS.map((t, i) => (
+          {TESTIMONIALS.map((_t, i) => (
             <button key={i} onClick={() => setActive(i)} style={{ width: i === active ? "28px" : "8px", height: "8px", borderRadius: "9999px", background: i === active ? TESTIMONIALS[active].accent : "rgba(255,255,255,0.15)", border: "none", cursor: "pointer", transition: "all 0.3s ease", padding: 0 }} />
           ))}
         </div>
