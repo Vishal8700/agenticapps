@@ -4,7 +4,7 @@ import { useScroll, useTransform } from "framer-motion";
 // ─── Config ───────────────────────────────────────────────────────────────────
 const TOTAL_FRAMES = 240;
 const FRAME_PATH = (i: number) =>
-  `/hero_sequence/ezgif-frame-${String(i).padStart(3, "0")}.png`;
+  `/hero_sequence/ezgif-frame-${String(i).padStart(3, "0")}.jpg`;
 const BG = "#050505";
 
 export default function HeroScroll() {

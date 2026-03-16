@@ -10,18 +10,18 @@ const BG_COLOR = "#050505";
 // ─── Component ────────────────────────────────────────────────────────────────
 export default function HeadphoneScroll() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef    = useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   // Store images in a ref so the draw function always sees current array without closures
-  const framesRef    = useRef<HTMLImageElement[]>([]);
+  const framesRef = useRef<HTMLImageElement[]>([]);
   const currentFrameRef = useRef(0); // 0-based index
-  const rafRef       = useRef<number | null>(null);
+  const rafRef = useRef<number | null>(null);
 
   const [loadProgress, setLoadProgress] = useState(0); // 0–100
-  const [loaded, setLoaded]             = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   // ── Scroll tracking ──────────────────────────────────────────────────────
   const { scrollYProgress } = useScroll({
-    target:  containerRef,
+    target: containerRef,
     offset: ["start start", "end end"],
   });
 
@@ -70,7 +70,7 @@ export default function HeadphoneScroll() {
     const canvas = canvasRef.current!;
     const sizeCanvas = () => {
       const dpr = window.devicePixelRatio || 1;
-      canvas.width  = window.innerWidth  * dpr;
+      canvas.width = window.innerWidth * dpr;
       canvas.height = window.innerHeight * dpr;
     };
     sizeCanvas();
@@ -95,9 +95,9 @@ export default function HeadphoneScroll() {
       const H = canvas.height;
 
       // Contain-fit scaling (no stretch)
-      const scale   = Math.min(W / img.naturalWidth, H / img.naturalHeight);
-      const drawW   = img.naturalWidth  * scale;
-      const drawH   = img.naturalHeight * scale;
+      const scale = Math.min(W / img.naturalWidth, H / img.naturalHeight);
+      const drawW = img.naturalWidth * scale;
+      const drawH = img.naturalHeight * scale;
       const offsetX = (W - drawW) / 2;
       const offsetY = (H - drawH) / 2;
 
@@ -115,8 +115,8 @@ export default function HeadphoneScroll() {
   }, [loaded]);
 
   // ── Text overlay motion values ───────────────────────────────────────────
-  const o1 = useTransform(scrollYProgress, [0,    0.05, 0.18, 0.26], [1, 1, 0, 0]);
-  const y1 = useTransform(scrollYProgress, [0,    0.18],              [0, -60]);
+  const o1 = useTransform(scrollYProgress, [0, 0.05, 0.18, 0.26], [1, 1, 0, 0]);
+  const y1 = useTransform(scrollYProgress, [0, 0.18], [0, -60]);
 
   const o2 = useTransform(scrollYProgress, [0.22, 0.30, 0.46, 0.54], [0, 1, 1, 0]);
   const y2 = useTransform(scrollYProgress, [0.22, 0.30, 0.46, 0.54], [60, 0, 0, -60]);
@@ -124,8 +124,8 @@ export default function HeadphoneScroll() {
   const o3 = useTransform(scrollYProgress, [0.50, 0.60, 0.76, 0.84], [0, 1, 1, 0]);
   const y3 = useTransform(scrollYProgress, [0.50, 0.60, 0.76, 0.84], [60, 0, 0, -60]);
 
-  const o4 = useTransform(scrollYProgress, [0.82, 0.90, 1],          [0, 1, 1]);
-  const y4 = useTransform(scrollYProgress, [0.82, 0.90],             [60, 0]);
+  const o4 = useTransform(scrollYProgress, [0.82, 0.90, 1], [0, 1, 1]);
+  const y4 = useTransform(scrollYProgress, [0.82, 0.90], [60, 0]);
 
   return (
     <div ref={containerRef} style={{ height: "400vh", position: "relative", background: BG_COLOR }}>
@@ -181,23 +181,23 @@ export default function HeadphoneScroll() {
         <canvas
           ref={canvasRef}
           style={{
-            position:  "absolute",
-            inset:     0,
-            width:     "100%",
-            height:    "100%",
-            display:   "block",
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            display: "block",
           }}
         />
 
         {/* ── Text overlays ── */}
         <div
           style={{
-            position:       "absolute",
-            inset:          0,
-            maxWidth:       "84rem",
-            margin:         "0 auto",
-            padding:        "0 1.5rem",
-            pointerEvents:  "none",
+            position: "absolute",
+            inset: 0,
+            maxWidth: "84rem",
+            margin: "0 auto",
+            padding: "0 1.5rem",
+            pointerEvents: "none",
           }}
         >
           {/* 0% — center */}
@@ -239,26 +239,26 @@ export default function HeadphoneScroll() {
             </h2>
             <button
               style={{
-                pointerEvents:   "auto",
-                background:      "#ffffff",
-                color:           "#000000",
-                padding:         "1rem 2.5rem",
-                borderRadius:    "9999px",
-                fontWeight:      600,
-                fontSize:        "1rem",
-                letterSpacing:   "-0.01em",
-                border:          "none",
-                cursor:          "pointer",
-                transition:      "transform 0.25s ease, box-shadow 0.25s ease",
-                boxShadow:       "0 0 0 0 rgba(255,255,255,0)",
+                pointerEvents: "auto",
+                background: "#ffffff",
+                color: "#000000",
+                padding: "1rem 2.5rem",
+                borderRadius: "9999px",
+                fontWeight: 600,
+                fontSize: "1rem",
+                letterSpacing: "-0.01em",
+                border: "none",
+                cursor: "pointer",
+                transition: "transform 0.25s ease, box-shadow 0.25s ease",
+                boxShadow: "0 0 0 0 rgba(255,255,255,0)",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.transform   = "scale(1.06)";
-                (e.currentTarget as HTMLButtonElement).style.boxShadow  = "0 0 30px rgba(255,255,255,0.2)";
+                (e.currentTarget as HTMLButtonElement).style.transform = "scale(1.06)";
+                (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 30px rgba(255,255,255,0.2)";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.transform   = "scale(1)";
-                (e.currentTarget as HTMLButtonElement).style.boxShadow  = "0 0 0 0 rgba(255,255,255,0)";
+                (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
+                (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 0 0 rgba(255,255,255,0)";
               }}
             >
               Pre-order Now
